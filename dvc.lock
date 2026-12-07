@@ -34,11 +34,11 @@ stages:
     params:
       params.yaml:
         prepare:
-          features: 5
+          features: 13
           seed: 42
     outs:
     - path: data/prepared
       hash: md5
-      md5: 80a41f475e805ea23f33162ba1ae8b68.dir
-      size: 4790
+      md5: e5666154ec54ef3e6a8d9eded8900b0f.dir
+      size: 11837
       nfiles: 3
