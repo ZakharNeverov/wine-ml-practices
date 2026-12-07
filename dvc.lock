@@ -42,3 +42,72 @@ stages:
       md5: e5666154ec54ef3e6a8d9eded8900b0f.dir
       size: 11837
       nfiles: 3
+  train:
+    cmd: uv run --locked python -m src.train --fit-only
+    deps:
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 45636a03f88f797e92397d52eecf144a
+      size: 6928
+    - path: data/prepared/valid.csv
+      hash: md5
+      md5: 6bd849a60df372c61717496fca424144
+      size: 2460
+    - path: src/model.py
+      hash: md5
+      md5: 484736ec87a4c22a8b373d5f56c1ee8b
+      size: 1302
+    - path: src/timing.py
+      hash: md5
+      md5: bf8a5435f28153ac1ed7fa6157743713
+      size: 343
+    - path: src/train.py
+      hash: md5
+      md5: ceac6c6b3304be8cbfab57f48fa0029c
+      size: 1020
+    - path: uv.lock
+      hash: md5
+      md5: ae5d9815dc8a557fbfefac8dd1577326
+      size: 245801
+    params:
+      params.yaml:
+        model:
+          neighbors: 11
+          scale: true
+    outs:
+    - path: artifacts/model.pkl
+      hash: md5
+      md5: 10f5ec907119df854d3e072edc51ab10
+      size: 20814
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+    - path: artifacts/model.pkl
+      hash: md5
+      md5: 10f5ec907119df854d3e072edc51ab10
+      size: 20814
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: 21112446a443882f81de34ffb548ac84
+      size: 2449
+    - path: src/evaluate.py
+      hash: md5
+      md5: d7dbe64fd3e0a4cbb8206f90cf5325ea
+      size: 489
+    - path: src/model.py
+      hash: md5
+      md5: 484736ec87a4c22a8b373d5f56c1ee8b
+      size: 1302
+    - path: src/timing.py
+      hash: md5
+      md5: bf8a5435f28153ac1ed7fa6157743713
+      size: 343
+    - path: uv.lock
+      hash: md5
+      md5: ae5d9815dc8a557fbfefac8dd1577326
+      size: 245801
+    outs:
+    - path: artifacts/metrics.json
+      hash: md5
+      md5: 8ebd607ac720d8e7017b5effe4fa94e5
+      size: 41

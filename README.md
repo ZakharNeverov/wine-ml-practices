@@ -9,9 +9,11 @@ S. Aeberhard и M. Forina, 1992. [UCI Wine](https://doi.org/10.24432/C5PC7J).
 ## Запуск
 
 Установите [uv](https://docs.astral.sh/uv/getting-started/installation/).
-Выполните из корня репозитория:
+Клонируйте репозиторий и перейдите в его папку.
 
 ```sh
+git clone https://github.com/ZakharNeverov/wine-ml-practices.git
+cd wine-ml-practices
 uv sync --locked
 uv run pre-commit install
 uv run python -m src.get_data
@@ -27,8 +29,8 @@ uv run python -m src.train
 
 ```sh
 uv run dvc repro prepare
-uv run dvc push
-uv run dvc status
+uv run dvc push get_data prepare
+uv run dvc status prepare
 ```
 
 DVC хранит копии в локальной папке `.dvc-store/`.
@@ -76,3 +78,5 @@ DVC загружает данные, готовит выборки, обучае
 Для финальной модели объединены обучающая и валидационная выборки.
 Параметры `model.neighbors` и `model.scale` задаются в `params.yaml`.
 После изменения повторите `uv run dvc repro`. Без изменений DVC пропустит все этапы.
+
+[Отчёт 4](reports/hw-4.md)
