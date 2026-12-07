@@ -48,3 +48,5 @@ uv sync --locked
 
 Для восстановления выберите тег и выполните `uv run dvc pull`.
 Описание признаков и разбиения приведено в [data/README.md](data/README.md).
+
+[Отчёт 2](reports/hw-2.md)
