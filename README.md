@@ -50,3 +50,14 @@ uv sync --locked
 Описание признаков и разбиения приведено в [data/README.md](data/README.md).
 
 [Отчёт 2](reports/hw-2.md)
+
+## Сравнение моделей
+
+```sh
+uv run dvc repro prepare
+uv run python -m src.experiments
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050
+```
+
+Откройте [MLflow](http://127.0.0.1:5050), затем эксперимент Wine.
+Для каждого запуска сохранены параметры, метрики, версия данных, коммит и модель.

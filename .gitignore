@@ -5,3 +5,6 @@ data/raw/
 artifacts/
 data/prepared/
 .dvc-store/
+mlflow.db*
+mlruns/
+mlartifacts/
