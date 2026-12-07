@@ -16,3 +16,28 @@ stages:
       - prepare
     outs:
       - data/prepared
+  train:
+    cmd: uv run --locked python -m src.train --fit-only
+    deps:
+      - data/prepared/train.csv
+      - data/prepared/valid.csv
+      - src/model.py
+      - src/train.py
+      - src/timing.py
+      - uv.lock
+    params:
+      - model
+    outs:
+      - artifacts/model.pkl
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+      - artifacts/model.pkl
+      - data/prepared/test.csv
+      - src/evaluate.py
+      - src/model.py
+      - src/timing.py
+      - uv.lock
+    metrics:
+      - artifacts/metrics.json:
+          cache: true

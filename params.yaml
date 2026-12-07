@@ -1,3 +1,6 @@
 prepare:
   features: 13
   seed: 42
+model:
+  neighbors: 11
+  scale: true
