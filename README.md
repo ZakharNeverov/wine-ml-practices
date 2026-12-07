@@ -22,3 +22,29 @@ uv run python -m src.train
 Модель и метрики сохраняются в `artifacts/model.pkl` и `artifacts/metrics.json`.
 
 [Отчёт 1](reports/hw-1.md)
+
+## Версии данных
+
+```sh
+uv run dvc repro prepare
+uv run dvc push
+uv run dvc status
+```
+
+DVC хранит копии в локальной папке `.dvc-store/`.
+В новом клоне заполните хранилище для обеих версий:
+
+```sh
+git switch --detach data-v1
+uv sync --locked
+uv run dvc repro prepare
+uv run dvc push
+git switch --detach data-v2
+uv run dvc repro prepare
+uv run dvc push
+git switch main
+uv sync --locked
+```
+
+Для восстановления выберите тег и выполните `uv run dvc pull`.
+Описание признаков и разбиения приведено в [data/README.md](data/README.md).

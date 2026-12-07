@@ -1,0 +1,18 @@
+stages:
+  get_data:
+    cmd: uv run --locked python -m src.get_data
+    deps:
+      - src/get_data.py
+      - src/timing.py
+    outs:
+      - data/raw/wine.data
+  prepare:
+    cmd: uv run --locked python -m src.prepare
+    deps:
+      - data/raw/wine.data
+      - src/prepare.py
+      - src/timing.py
+    params:
+      - prepare
+    outs:
+      - data/prepared

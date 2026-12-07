@@ -1,0 +1,44 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: uv run --locked python -m src.get_data
+    deps:
+    - path: src/get_data.py
+      hash: md5
+      md5: fd74fec838ba582b9161edc31570a88b
+      size: 1026
+    - path: src/timing.py
+      hash: md5
+      md5: bf8a5435f28153ac1ed7fa6157743713
+      size: 343
+    outs:
+    - path: data/raw/wine.data
+      hash: md5
+      md5: 3e584720e6718d28509f86f05b7885a1
+      size: 10782
+  prepare:
+    cmd: uv run --locked python -m src.prepare
+    deps:
+    - path: data/raw/wine.data
+      hash: md5
+      md5: 3e584720e6718d28509f86f05b7885a1
+      size: 10782
+    - path: src/prepare.py
+      hash: md5
+      md5: 9a126d9bbff127ef22cdfa952cbf962e
+      size: 1426
+    - path: src/timing.py
+      hash: md5
+      md5: bf8a5435f28153ac1ed7fa6157743713
+      size: 343
+    params:
+      params.yaml:
+        prepare:
+          features: 5
+          seed: 42
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: 80a41f475e805ea23f33162ba1ae8b68.dir
+      size: 4790
+      nfiles: 3

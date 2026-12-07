@@ -3,3 +3,5 @@ __pycache__/
 .ruff_cache/
 data/raw/
 artifacts/
+data/prepared/
+.dvc-store/
