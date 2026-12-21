@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import mlflow
 import yaml
 from mlflow import MlflowClient
+from mlflow.exceptions import RestException
 
 from src.experiments import save_model
 from src.model import MODEL
@@ -19,15 +20,14 @@ VERSION = "0.1.0"
 
 def registry_run(client: MlflowClient) -> str:
     with TimeLogger("registry"):
-        models = client.search_registered_models(
-            filter_string=f"name='{NAME}'"
-        )
-        if not models:
+        try:
+            return client.get_model_version(NAME, VERSION).run_id
+        except RestException as error:
+            if error.error_code != "RESOURCE_DOES_NOT_EXIST":
+                raise
+        models = client.search_registered_models()
+        if not any(model.name == NAME for model in models):
             client.create_registered_model(NAME)
-        else:
-            for version in models[0].latest_versions:
-                if version.version == VERSION:
-                    return version.run_id
         version = client.create_model_version(
             NAME,
             source="",

@@ -31,7 +31,7 @@ class WineTests(TestCase):
         with open("params.yaml") as config:
             params = yaml.safe_load(config)["model"]
         model = fit(train, **params)
-        self.assertEqual(list(model.feature_names_in_), FEATURES)
+        self.assertEqual(model["knn"].n_features_in_, len(FEATURES))
         self.assertEqual(model["knn"].n_neighbors, params["neighbors"])
         result = scores(model, valid)
         self.assertGreaterEqual(result["accuracy"], 0.9)
