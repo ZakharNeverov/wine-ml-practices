@@ -1,3 +1,5 @@
+import os
+import sys
 from pathlib import Path
 from typing import Annotated
 
@@ -73,6 +75,11 @@ class Wine:
 def main() -> None:
     train = pd.read_csv(PREPARED / "train.csv")
     valid = pd.read_csv(PREPARED / "valid.csv")
+    if sys.platform == "darwin":
+        preload = Path(__file__).with_name("ray_macos")
+        paths = [str(preload), os.getenv("PYTHONPATH")]
+        os.environ["PYTHONPATH"] = os.pathsep.join(filter(None, paths))
+    os.environ["TUNE_DISABLE_SIGINT_HANDLER"] = "1"
     ray.init(
         address="local",
         num_cpus=2,
@@ -90,6 +97,8 @@ def main() -> None:
         print("Test:", scores(model, test))
         test[FEATURES].iloc[0].to_json(OUTPUT / "sample.json", orient="values")
         serve.run(Wine.bind(model), name="wine", blocking=True)
+    except KeyboardInterrupt:
+        print("Stopped")
     finally:
         ray.shutdown()
 
