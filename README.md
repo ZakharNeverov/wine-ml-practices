@@ -81,3 +81,21 @@ DVC загружает данные, готовит выборки, обучае
 После изменения повторите `uv run dvc repro`. Без изменений DVC пропустит все этапы.
 
 [Отчёт 4](reports/hw-4.md)
+
+## GitLab CI
+
+`lint` проверяет код, `test` проверяет разбиение данных и обучение.
+После обеих проверок `smoke-train` запускает DVC и сохраняет `artifacts/metrics.json`.
+
+```sh
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked dvc repro prepare
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked dvc repro
+```
+
+В настройках GitLab CI/CD добавьте скрытую переменную `MLFLOW_TRACKING_TOKEN` с правом `api`.
+Адрес `MLFLOW_TRACKING_URI` берётся из настроек проекта в CI.
+Команда `uv run --locked python -m src.publish` в задании `smoke-train` записывает запуск в эксперимент Wine и сохраняет модель `wine-knn` версии `0.1.0`.

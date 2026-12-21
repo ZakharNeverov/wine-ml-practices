@@ -1,0 +1,34 @@
+stages: [check, train]
+
+default:
+  image: python:3.12-bookworm
+  before_script:
+    - python -m pip install uv==0.11.21
+    - uv sync --locked
+
+variables:
+  DVC_NO_ANALYTICS: "1"
+  MLFLOW_TRACKING_URI: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/ml/mlflow"
+
+lint:
+  stage: check
+  script:
+    - uv run --locked ruff check .
+    - uv run --locked ruff format --check .
+
+test:
+  stage: check
+  script:
+    - uv run --locked dvc repro prepare
+    - uv run --locked python -m unittest discover -s tests -v
+
+smoke-train:
+  stage: train
+  needs: [lint, test]
+  resource_group: wine-registry
+  script:
+    - uv run --locked dvc repro
+    - uv run --locked python -m src.publish
+  artifacts:
+    paths:
+      - artifacts/metrics.json

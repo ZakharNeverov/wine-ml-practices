@@ -8,6 +8,7 @@ import mlflow
 import mlflow.sklearn
 import pandas as pd
 import yaml
+from sklearn.pipeline import Pipeline
 
 from src.model import fit, scores
 from src.prepare import PREPARED
@@ -40,6 +41,18 @@ def data_tags() -> dict[str, str]:
         }
 
 
+def save_model(model: Pipeline, path: Path) -> None:
+    mlflow.sklearn.save_model(
+        model,
+        str(path),
+        serialization_format="pickle",
+        pip_requirements=[
+            f"scikit-learn=={version('scikit-learn')}",
+            f"pandas=={version('pandas')}",
+        ],
+    )
+
+
 def main() -> None:
     with TimeLogger("experiments"):
         tags = data_tags()
@@ -55,15 +68,7 @@ def main() -> None:
                 mlflow.log_metrics(result)
                 with TimeLogger("log_model"), TemporaryDirectory() as tmp:
                     path = Path(tmp) / "model"
-                    mlflow.sklearn.save_model(
-                        model,
-                        str(path),
-                        serialization_format="pickle",
-                        pip_requirements=[
-                            f"scikit-learn=={version('scikit-learn')}",
-                            f"pandas=={version('pandas')}",
-                        ],
-                    )
+                    save_model(model, path)
                     mlflow.log_artifacts(str(path), artifact_path="model")
                 print(f"{name}: macro_f1={result['macro_f1']:.4f}")
 
