@@ -67,8 +67,8 @@ stages:
       size: 1020
     - path: uv.lock
       hash: md5
-      md5: ae5d9815dc8a557fbfefac8dd1577326
-      size: 245801
+      md5: 3f0d5b7bbab484fe61b74fc203f6508c
+      size: 313435
     params:
       params.yaml:
         model:
@@ -104,8 +104,8 @@ stages:
       size: 343
     - path: uv.lock
       hash: md5
-      md5: ae5d9815dc8a557fbfefac8dd1577326
-      size: 245801
+      md5: 3f0d5b7bbab484fe61b74fc203f6508c
+      size: 313435
     outs:
     - path: artifacts/metrics.json
       hash: md5

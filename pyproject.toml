@@ -12,6 +12,9 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pre-commit>=4,<5", "ruff>=0.12,<1"]
+ray = [
+    "ray[default,serve,tune]==2.60.1",
+]
 
 [tool.ruff]
 line-length = 79
