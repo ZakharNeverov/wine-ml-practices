@@ -1,0 +1,32 @@
+project:
+  type: website
+
+lang: ru
+website:
+  title: "UCI Wine"
+  search: false
+  navbar:
+    left:
+      - href: index.qmd
+        text: Данные
+      - href: setup.qmd
+        text: Запуск
+      - href: results.qmd
+        text: Результаты
+    right:
+      - href: https://github.com/ZakharNeverov/wine-ml-practices
+        text: GitHub
+        icon: github
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    anchor-sections: false
+    smooth-scroll: true
+    link-external-icon: false
+    grid:
+      body-width: 990px
+      sidebar-width: 0px
+      margin-width: 0px

@@ -1,0 +1,36 @@
+---
+title: "Установка и запуск"
+---
+
+Понадобятся [Git](https://git-scm.com/downloads) и [uv](https://docs.astral.sh/uv/getting-started/installation/). При первом запуске uv установит Python 3.12 и зависимости из `uv.lock`.
+
+## Подготовка проекта
+
+```bash
+git clone https://github.com/ZakharNeverov/wine-ml-practices.git
+cd wine-ml-practices
+uv sync --locked
+uv run pre-commit install
+uv run pre-commit run --all-files
+```
+
+## Обучение и оценка
+
+```bash
+uv run --locked dvc repro
+uv run --locked dvc metrics show
+```
+
+DVC скачает архив UCI Wine, проверит контрольную сумму, подготовит выборки и обучит модель. В папке `artifacts/` появятся модель `model.pkl` и метрики `metrics.json`.
+
+Параметры модели хранятся в `params.yaml`. После изменения числа соседей повторите `uv run --locked dvc repro`. DVC заново выполнит обучение и оценку.
+
+## Проверка и сравнение
+
+```bash
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python -m src.experiments
+uv run --locked mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050
+```
+
+Откройте эксперимент Wine в [локальном MLflow](http://127.0.0.1:5050) и сравните три запуска с [результатами экспериментов](results.qmd).

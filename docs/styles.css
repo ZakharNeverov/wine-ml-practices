@@ -1,0 +1,119 @@
+:root {
+  --wine: #821b47;
+  --ink: #322630;
+  --rule: #ded5d2;
+}
+
+body {
+  color: var(--ink);
+  background: #fffcf8;
+  font-family: system-ui, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.navbar {
+  background: #49152c;
+  padding-block: 0.75rem;
+}
+
+.navbar-brand, h1, h2, .split strong {
+  font-family: Georgia, serif;
+  font-weight: 600;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  margin-right: 1.6rem;
+}
+
+.navbar .navbar-brand, .navbar .navbar-toggler, .navbar .nav-link {
+  color: #efdbdf;
+}
+
+.navbar .nav-link.active, .navbar .nav-link:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+h1, h1.title {
+  color: var(--wine);
+  font-size: clamp(2.15rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  border: 0;
+  font-size: 1.7rem;
+  margin-top: 1.8rem;
+}
+
+a, code:not(.sourceCode) {
+  color: var(--wine);
+}
+
+a:hover {
+  color: #551030;
+}
+
+.intro, .split {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.intro {
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  margin: 1.5rem 0 2rem;
+}
+
+.intro h1 {
+  margin: 0 0 1.2rem;
+}
+
+.intro p:last-child, .split p {
+  margin: 0;
+}
+
+.btn-primary, .btn-primary:focus {
+  color: white;
+  background: var(--wine);
+  border: 0;
+  padding: 0.65rem 1.05rem;
+  border-radius: 0.3rem;
+}
+
+.btn-primary:hover {
+  background: #551030;
+}
+
+.split {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 1.25rem 0;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.split strong {
+  color: var(--wine);
+  font-size: 1.55rem;
+}
+
+.source {
+  color: #655b60;
+  font-size: 0.88rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 760px) {
+  .intro, .split {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .table {
+    font-size: 0.84rem;
+  }
+}

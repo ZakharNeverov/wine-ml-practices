@@ -104,3 +104,17 @@ uv run --locked dvc repro
 Адрес `MLFLOW_TRACKING_URI` задан в `.gitlab-ci.yml`.
 Команда `uv run --locked python -m src.publish` записывает запуск в эксперимент Wine.
 При первой публикации она регистрирует модель `wine-knn` версии `0.1.0`.
+
+## Документация
+
+[Сайт проекта](https://zakharneverov.github.io/wine-ml-practices/) · [Отчёт 6](reports/hw-6.md)
+
+Установите [Quarto](https://quarto.org/docs/get-started/). Соберите сайт из корня проекта.
+
+```sh
+quarto render docs
+```
+
+Откройте `docs/_site/index.html`.
+
+![Главная страница сайта](reports/images/home.jpg)
