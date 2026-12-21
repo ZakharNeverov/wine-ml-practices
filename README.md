@@ -84,6 +84,9 @@ DVC загружает данные, готовит выборки, обучае
 
 ## GitLab CI
 
+[Последний успешный пайплайн](https://gitlab.com/Lev1afan/wine-ml-practices/-/pipelines/3226139242) · [Отчёт 5](reports/hw-5.md)
+
+Проверки запускаются при отправке кода в [GitLab](https://gitlab.com/Lev1afan/wine-ml-practices).
 `lint` проверяет код, `test` проверяет разбиение данных и обучение.
 После обеих проверок `smoke-train` запускает DVC и сохраняет `artifacts/metrics.json`.
 
@@ -96,6 +99,8 @@ uv run --locked python -m unittest discover -s tests -v
 uv run --locked dvc repro
 ```
 
-В настройках GitLab CI/CD добавьте скрытую переменную `MLFLOW_TRACKING_TOKEN` с правом `api`.
-Адрес `MLFLOW_TRACKING_URI` берётся из настроек проекта в CI.
-Команда `uv run --locked python -m src.publish` в задании `smoke-train` записывает запуск в эксперимент Wine и сохраняет модель `wine-knn` версии `0.1.0`.
+Для публикации в GitLab нужен токен проекта с ролью Developer и правом `api`.
+Сохраните его в скрытой переменной CI/CD `MLFLOW_TRACKING_TOKEN`.
+Адрес `MLFLOW_TRACKING_URI` задан в `.gitlab-ci.yml`.
+Команда `uv run --locked python -m src.publish` записывает запуск в эксперимент Wine.
+При первой публикации она регистрирует модель `wine-knn` версии `0.1.0`.
